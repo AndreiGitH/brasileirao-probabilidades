@@ -71,7 +71,33 @@ def montar_dados(temporada: int) -> dict:
         "evolucao": evolucao,
         "calibracao": calib,
         "link_atualizar": LINK_ATUALIZAR,
+        "simulador": _dados_simulador(base, temporada, ultima),
     }
+
+
+def _dados_simulador(base: pd.DataFrame, temporada: int, ultima: str) -> dict:
+    """Campanha atual, confrontos diretos e ρ para o simulador do navegador."""
+    from .modelo import dixon_coles as dc
+    hp = json.loads((DADOS / "processed" / "hiperparametros.json").read_text())
+    temp = base[base["temporada"] == temporada]
+    jog = temp[temp["gols_mandante"].notna()]
+    campanha: dict[str, dict] = {}
+    h2h: dict[str, int] = {}
+    for t in sorted(set(temp["mandante"]) | set(temp["visitante"])):
+        campanha[t] = {"pts": 0, "v": 0, "gp": 0, "gc": 0}
+    for r in jog.itertuples(index=False):
+        a, b = int(r.gols_mandante), int(r.gols_visitante)
+        for eu, ele, gp, gc in ((r.mandante, r.visitante, a, b), (r.visitante, r.mandante, b, a)):
+            c = campanha[eu]
+            c["gp"] += gp
+            c["gc"] += gc
+            pts = 3 if gp > gc else 1 if gp == gc else 0
+            c["pts"] += pts
+            c["v"] += gp > gc
+            h2h[f"{eu}|{ele}"] = h2h.get(f"{eu}|{ele}", 0) + pts
+    rho = dc.ajustar(base, pd.Timestamp(ultima) + pd.Timedelta(days=1), xi=hp["xi"],
+                     ridge=hp["ridge"]).rho
+    return {"campanha": campanha, "h2h": h2h, "rho": rho}
 
 
 def gerar(temporada: int, saida: Path = SAIDA) -> Path:
@@ -135,6 +161,12 @@ td.p { min-width:58px; }
 .empilhada div { display:flex; align-items:center; justify-content:center; }
 .tag { font-size:11px; color:var(--muted); }
 svg text { fill:var(--muted); font-size:11px; }
+.sim-jogo { display:grid; grid-template-columns:1fr 46px 12px 46px 1fr; align-items:center; gap:6px;
+  padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+.sim-jogo .m { text-align:right; } .sim-jogo input { width:46px; padding:6px 4px; text-align:center;
+  font:inherit; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); }
+.sim-rod { color:var(--muted); font-size:12px; margin-top:10px; }
+button.botao { border:0; cursor:pointer; font:inherit; font-weight:600; font-size:14px; }
 .dica { position:fixed; pointer-events:none; background:var(--fg); color:var(--bg); padding:4px 8px;
   border-radius:6px; font-size:12px; display:none; z-index:9; }
 details { margin-top:8px; }
@@ -170,6 +202,19 @@ com os campeões das copas, que o modelo não simula.</p>
 <p class="legenda">Barra: vitória do mandante · empate · vitória do visitante.
 "Mercado" = odds sem a margem da casa (Pinnacle ou Betfair quando disponíveis);
 "modelo" = Dixon-Coles, usado quando o jogo ainda não tem odds.</p>
+
+<h2>Simule você mesmo</h2>
+<div class="card" id="sim">
+<p style="margin-top:0">Digite os placares que quiser. Jogos em branco são sorteados com as mesmas probabilidades
+do painel. Tudo roda no seu navegador: não altera o painel nem os dados de ninguém.</p>
+<div id="sim-jogos"></div>
+<div class="acoes" style="margin:12px 0 0">
+  <button class="botao" id="sim-rodar" type="button">Simular</button>
+  <button class="botao" id="sim-limpar" type="button" style="background:var(--muted)">Limpar</button>
+  <span class="tag" id="sim-status"></span>
+</div>
+<div class="tabela-wrap" style="margin-top:12px; display:none" id="sim-res-wrap"><table id="sim-res"></table></div>
+</div>
 
 <h2>Manual</h2>
 <div class="card manual">
@@ -413,6 +458,102 @@ function fundo(p, cor) {
       el('td', {}, r.n), el('td', {}, pct(r.previsto)), el('td', {}, pct(r.observado)));
     t.append(tr);
   }
+})();
+
+(function simulador() {
+  const S = D.simulador, rest = D.jogos;
+  if (!S || !rest.length) { document.getElementById('sim').closest('div').style.display = 'none'; return; }
+  const caixa = document.getElementById('sim-jogos');
+  let rodAnt = null;
+  rest.forEach((j, k) => {
+    if (j.rodada !== rodAnt) { caixa.append(el('div', {class: 'sim-rod'}, `Rodada ${j.rodada || '?'} · ${dataBR(j.data).slice(0, 5)}`)); rodAnt = j.rodada; }
+    const l = el('div', {class: 'sim-jogo'});
+    const a = el('input', {type: 'number', min: 0, max: 20, inputmode: 'numeric', id: `sg-a-${k}`, 'aria-label': `gols ${j.mandante}`});
+    const b = el('input', {type: 'number', min: 0, max: 20, inputmode: 'numeric', id: `sg-b-${k}`, 'aria-label': `gols ${j.visitante}`});
+    l.append(el('span', {class: 'm'}, j.mandante), a, el('span', {}, 'x'), b, el('span', {}, j.visitante));
+    caixa.append(l);
+  });
+  const fat = [1]; for (let i = 1; i <= 10; i++) fat[i] = fat[i - 1] * i;
+  const pois = (k, l) => Math.exp(-l) * Math.pow(l, k) / fat[k];
+  const cdfs = rest.map(j => {
+    const m = []; let soma = 0;
+    for (let x = 0; x <= 10; x++) for (let y = 0; y <= 10; y++) {
+      let p = pois(x, j.lambda) * pois(y, j.mu);
+      if (x === 0 && y === 0) p *= 1 - j.lambda * j.mu * S.rho;
+      else if (x === 0 && y === 1) p *= 1 + j.lambda * S.rho;
+      else if (x === 1 && y === 0) p *= 1 + j.mu * S.rho;
+      else if (x === 1 && y === 1) p *= 1 - S.rho;
+      soma += p; m.push([soma, x, y]);
+    }
+    return m.map(([c, x, y]) => [c / soma, x, y]);
+  });
+  const sorteia = k => { const u = Math.random(), c = cdfs[k];
+    let lo = 0, hi = c.length - 1; while (lo < hi) { const mid = (lo + hi) >> 1; if (c[mid][0] < u) lo = mid + 1; else hi = mid; }
+    return [c[lo][1], c[lo][2]]; };
+  const pt = (a, b) => a > b ? 3 : a === b ? 1 : 0;
+  const times = Object.keys(S.campanha);
+
+  function rodar() {
+    const fixos = rest.map((j, k) => {
+      const a = document.getElementById(`sg-a-${k}`).value, b = document.getElementById(`sg-b-${k}`).value;
+      return a !== '' && b !== '' ? [+a, +b] : null; });
+    const livres = fixos.filter(f => !f).length;
+    const N = livres ? 20000 : 1;
+    const cont = Object.fromEntries(times.map(t => [t, {pos: new Array(times.length).fill(0), pts: 0}]));
+    for (let s = 0; s < N; s++) {
+      const c = Object.fromEntries(times.map(t => [t, {...S.campanha[t]}]));
+      const h = {};
+      rest.forEach((j, k) => {
+        const [a, b] = fixos[k] || sorteia(k);
+        const m = c[j.mandante], v = c[j.visitante];
+        m.gp += a; m.gc += b; v.gp += b; v.gc += a;
+        m.pts += pt(a, b); v.pts += pt(b, a); m.v += a > b; v.v += b > a;
+        h[j.mandante + '|' + j.visitante] = (h[j.mandante + '|' + j.visitante] || 0) + pt(a, b);
+        h[j.visitante + '|' + j.mandante] = (h[j.visitante + '|' + j.mandante] || 0) + pt(b, a);
+      });
+      const chave = t => [c[t].pts, c[t].v, c[t].gp - c[t].gc, c[t].gp];
+      const ord = times.map(t => [t, chave(t), Math.random()]).sort((x, y) => {
+        for (let i = 0; i < 4; i++) if (x[1][i] !== y[1][i]) return y[1][i] - x[1][i];
+        return x[2] - y[2]; });
+      const igual = (i, k) => ord[i][1].every((v, n) => v === ord[k][1][n]);
+      for (let i = 0; i < ord.length - 1; i++) {
+        if (!igual(i, i + 1) || (i > 0 && igual(i - 1, i)) || (i + 2 < ord.length && igual(i + 1, i + 2))) continue;
+        const x = ord[i][0], y = ord[i + 1][0];
+        const px = (S.h2h[x + '|' + y] || 0) + (h[x + '|' + y] || 0), py = (S.h2h[y + '|' + x] || 0) + (h[y + '|' + x] || 0);
+        if (py > px) [ord[i], ord[i + 1]] = [ord[i + 1], ord[i]];
+      }
+      ord.forEach(([t], i) => { cont[t].pos[i]++; cont[t].pts += c[t].pts; });
+    }
+    const n = times.length, res = times.map(t => {
+      const p = cont[t].pos.map(x => x / N), acum = g => p.slice(0, g).reduce((a, b) => a + b, 0);
+      return {time: t, pts: cont[t].pts / N, media: p.reduce((a, b, i) => a + b * (i + 1), 0),
+              titulo: p[0], g4: acum(4), g5: acum(5), g6: acum(6), g7: acum(7), z4: 1 - acum(n - 4)};
+    }).sort((a, b) => a.media - b.media || b.pts - a.pts);
+    const t = document.getElementById('sim-res'); t.innerHTML = '';
+    const cab = el('tr');
+    [['#', ''], ['Clube', 'time'], [livres ? 'Pts proj.' : 'Pts', ''], ['Título', ''], ['G4', ''], ['G5', ''],
+     ['G6', ''], ['G7', ''], ['Z4', '']].forEach(([x, c]) => cab.append(el('th', {class: c}, x)));
+    t.append(cab);
+    res.forEach((r, i) => {
+      const tr = el('tr');
+      tr.append(el('td', {}, i + 1), el('td', {class: 'time'}, r.time),
+        el('td', {}, livres ? r.pts.toFixed(1).replace('.', ',') : r.pts));
+      for (const [campo, cor] of [['titulo', '--ouro'], ['g4', '--azul'], ['g5', '--azul'], ['g6', '--azul'],
+                                  ['g7', '--azul'], ['z4', '--vermelho']]) {
+        const td = el('td', {class: 'p'}, pct(r[campo])); td.style.background = fundo(r[campo], cor); tr.append(td);
+      }
+      t.append(tr);
+    });
+    document.getElementById('sim-res-wrap').style.display = '';
+    document.getElementById('sim-status').textContent = livres
+      ? `${N.toLocaleString('pt-BR')} simulações · ${livres} jogo(s) sorteado(s)`
+      : 'Todos os placares definidos: classificação final';
+  }
+  document.getElementById('sim-rodar').addEventListener('click', rodar);
+  document.getElementById('sim-limpar').addEventListener('click', () => {
+    caixa.querySelectorAll('input').forEach(i => i.value = '');
+    document.getElementById('sim-res-wrap').style.display = 'none';
+    document.getElementById('sim-status').textContent = ''; });
 })();
 </script>
 </body>

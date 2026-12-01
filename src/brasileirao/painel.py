@@ -196,6 +196,52 @@ details { margin-top:8px; }
 <main>
 <h1 id="titulo">Brasileirão</h1>
 <p class="sub" id="sub"></p>
+<div id="bolao-sec">
+<h2>Bolão da última rodada</h2>
+<div class="cards">
+<div class="card"><h3>Seu palpite</h3>
+  <div id="bolao-form">
+    <label class="tag" for="bolao-nome">Seu nome</label>
+    <input id="bolao-nome" maxlength="40" style="width:100%; margin:4px 0 8px; padding:8px; font:inherit;
+      border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg)">
+    <div id="bolao-jogos"></div>
+    <div class="acoes" style="margin:12px 0 0">
+      <button class="botao" id="bolao-enviar" type="button">Enviar palpite</button>
+      <span class="tag" id="bolao-status"></span>
+    </div>
+    <p class="tag">Pode reenviar até o início da rodada: vale o último envio com o mesmo nome.
+    Veja as regras abaixo.</p>
+  </div>
+</div>
+<div class="card"><h3>Ranking <span class="tag" id="bolao-atual"></span></h3>
+  <div id="bolao-placares"></div>
+  <div class="tabela-wrap" style="margin-top:10px"><table id="bolao-ranking"></table></div>
+  <p class="tag">Atualiza a cada 5 minutos durante os jogos. Toque num nome para ver os palpites.</p>
+</div>
+</div>
+<div class="card manual" style="margin-top:14px">
+<h3>Regras do bolão</h3>
+<p><b>Pontuação</b> (por jogo):</p>
+<ul>
+<li>Acertou o placar do jogo: <b>20 pontos</b></li>
+<li>Acertou o empate, mas errou o placar: <b>12 pontos</b></li>
+<li>Errou o placar, mas acertou quem venceu e o escore de um dos times: <b>10 pontos</b></li>
+<li>Errou os escores do vencedor e do perdedor, mas acertou quem venceu: <b>8 pontos</b></li>
+</ul>
+<p><b>Premiação</b> (os três que fizerem mais pontos):</p>
+<ul>
+<li>1º colocado: <b>70%</b> do valor arrecadado</li>
+<li>2º colocado: <b>20%</b></li>
+<li>3º colocado: <b>10%</b></li>
+</ul>
+<p><b>Empates:</b> se dois apostadores empatarem com mais pontos, dividem 90% (10% fica para o terceiro) e não há
+segundo colocado. Se houver empate na terceira colocação, todos os terceiros dividem os 10%.</p>
+<p><b>Obs.:</b> cada palpite custa <b>R$ 50,00</b>. Ao final, os três últimos colocados pagam um bolo da Delibolos
+(tamanho proporcional ao número de participantes): último 70% do valor do bolo, penúltimo 20%, antepenúltimo 10%.</p>
+</div>
+</div>
+
+<h2 style="margin-top:36px">Probabilidades</h2>
 <div class="cards">
   <div class="card"><h3>Título</h3><div id="c-titulo"></div></div>
   <div class="card"><h3>Libertadores
@@ -222,31 +268,6 @@ com os campeões das copas, que o modelo não simula.</p>
 <p class="legenda">Barra: vitória do mandante · empate · vitória do visitante.
 "Mercado" = odds sem a margem da casa (Pinnacle ou Betfair quando disponíveis);
 "modelo" = Dixon-Coles, usado quando o jogo ainda não tem odds.</p>
-
-<div id="bolao-sec">
-<h2>Bolão da última rodada</h2>
-<div class="cards">
-<div class="card"><h3>Seu palpite</h3>
-  <div id="bolao-form">
-    <label class="tag" for="bolao-nome">Seu nome</label>
-    <input id="bolao-nome" maxlength="40" style="width:100%; margin:4px 0 8px; padding:8px; font:inherit;
-      border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg)">
-    <div id="bolao-jogos"></div>
-    <div class="acoes" style="margin:12px 0 0">
-      <button class="botao" id="bolao-enviar" type="button">Enviar palpite</button>
-      <span class="tag" id="bolao-status"></span>
-    </div>
-    <p class="tag">Pode reenviar até o início da rodada: vale o último envio com o mesmo nome.
-    Pontos: placar exato 20 · acertou o empate 12 · vencedor + gols de um time 10 · só o vencedor 8.</p>
-  </div>
-</div>
-<div class="card"><h3>Ranking <span class="tag" id="bolao-atual"></span></h3>
-  <div id="bolao-placares"></div>
-  <div class="tabela-wrap" style="margin-top:10px"><table id="bolao-ranking"></table></div>
-  <p class="tag">Atualiza a cada 5 minutos durante os jogos. Toque num nome para ver os palpites.</p>
-</div>
-</div>
-</div>
 
 <h2>Simule você mesmo</h2>
 <div class="card" id="sim">

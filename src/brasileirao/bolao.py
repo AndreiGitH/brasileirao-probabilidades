@@ -132,9 +132,10 @@ def ranking(palpites: list[dict], jogos: dict[str, dict]) -> list[dict]:
             detalhes[k] = {"palpite": list(palp), "pontos": pt}
         tabela.append({"nome": p["nome"], "pontos": total, "exatos": exatos,
                        "enviado": p["quando"].strftime("%d/%m %H:%M"), "jogos": detalhes})
-    tabela.sort(key=lambda x: (-x["pontos"], -x["exatos"], x["nome"].lower()))
+    tabela.sort(key=lambda x: (-x["pontos"], x["nome"].lower()))
+    # Empatados em pontos dividem a posição (regra do prêmio): 1, 1, 3...
     for i, t in enumerate(tabela, 1):
-        t["posicao"] = i
+        t["posicao"] = tabela[i - 2]["posicao"] if i > 1 and t["pontos"] == tabela[i - 2]["pontos"] else i
     return tabela
 
 

@@ -44,3 +44,10 @@ def test_ranking_conta_so_jogos_com_placar():
     r = bolao.ranking(palp, jogos)
     assert [x["pontos"] for x in r] == [20, 20]
     assert r[0]["jogos"]["C|D"]["pontos"] is None
+
+
+def test_empatados_dividem_posicao():
+    palp = [{"nome": n, "quando": datetime(2026, 12, 1), "palpites": {"A|B": pl}}
+            for n, pl in [("Ana", (1, 0)), ("Bia", (1, 0)), ("Caio", (0, 1))]]
+    r = bolao.ranking(palp, {"A|B": {"placar": [1, 0]}})
+    assert [x["posicao"] for x in r] == [1, 1, 3]

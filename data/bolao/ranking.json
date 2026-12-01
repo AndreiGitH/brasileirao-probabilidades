@@ -1,1 +1,157 @@
-{"atualizado_em": "2026-12-01T15:00:00+00:00", "inicio": "2026-12-02T21:30:00", "jogos": [], "ranking": []}
+{
+ "atualizado_em": "2026-12-01T15:09:26+00:00",
+ "inicio": "2026-12-02T21:30:00",
+ "jogos": [
+  {
+   "mandante": "Athletico-PR",
+   "visitante": "São Paulo",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Bahia",
+   "visitante": "Atlético-MG",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Bragantino",
+   "visitante": "Fluminense",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Cruzeiro",
+   "visitante": "Internacional",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Flamengo",
+   "visitante": "Chapecoense",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Grêmio",
+   "visitante": "Mirassol",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Palmeiras",
+   "visitante": "Coritiba",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Remo",
+   "visitante": "Corinthians",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Santos",
+   "visitante": "Botafogo",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  },
+  {
+   "mandante": "Vasco",
+   "visitante": "Vitória",
+   "inicio": "2026-12-03T00:30:00Z",
+   "status": "a_jogar",
+   "placar": null
+  }
+ ],
+ "ranking": [
+  {
+   "nome": "Andrei",
+   "pontos": 0,
+   "exatos": 0,
+   "enviado": "01/12 12:08",
+   "jogos": {
+    "Athletico-PR|São Paulo": {
+     "palpite": [
+      1,
+      1
+     ],
+     "pontos": null
+    },
+    "Bahia|Atlético-MG": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": null
+    },
+    "Bragantino|Fluminense": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": null
+    },
+    "Cruzeiro|Internacional": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Flamengo|Chapecoense": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": null
+    },
+    "Grêmio|Mirassol": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": null
+    },
+    "Palmeiras|Coritiba": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": null
+    },
+    "Remo|Corinthians": {
+     "palpite": [
+      0,
+      1
+     ],
+     "pontos": null
+    },
+    "Santos|Botafogo": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Vasco|Vitória": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    }
+   },
+   "posicao": 1
+  }
+ ]
+}

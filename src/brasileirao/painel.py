@@ -236,8 +236,7 @@ details { margin-top:8px; }
 </ul>
 <p><b>Empates:</b> se dois apostadores empatarem com mais pontos, dividem 90% (10% fica para o terceiro) e não há
 segundo colocado. Se houver empate na terceira colocação, todos os terceiros dividem os 10%.</p>
-<p><b>Obs.:</b> cada palpite custa <b>R$ 10,00</b>. Ao final, os três últimos colocados pagam um bolo
-(tamanho proporcional ao número de participantes): último 70% do valor do bolo, penúltimo 20%, antepenúltimo 10%.</p>
+<p><b>Obs.:</b> cada palpite custa <b>R$ 10,00</b>.</p>
 </div>
 </div>
 

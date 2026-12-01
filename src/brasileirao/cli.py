@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> None:
     f = sub.add_parser("proximos", help="forças do Dixon-Coles e probabilidades dos próximos jogos")
     f.add_argument("--temporada", type=int, default=date.today().year)
     f.add_argument("--data", default=str(date.today()), help="data de referência do ajuste")
+    sub.add_parser("bolao", help="atualiza placares e ranking do bolão (data/bolao/ranking.json)")
     sub.add_parser("odds", help="baixa as odds atuais (The Odds API, 1 crédito) e salva")
     pn = sub.add_parser("painel", help="gera painel/index.html com a simulação mais recente")
     pn.add_argument("--temporada", type=int, default=date.today().year)
@@ -66,6 +67,13 @@ def main(argv: list[str] | None = None) -> None:
         print(f"Painel: {painel.gerar(args.temporada)}")
     elif args.cmd == "odds":
         _coletar_odds()
+    elif args.cmd == "bolao":
+        from . import bolao
+        r = bolao.atualizar()
+        print(f"{len(r['ranking'])} participantes · "
+              f"{sum(j.get('placar') is not None for j in r['jogos'])} jogos com placar")
+        for t in r["ranking"][:10]:
+            print(f"{t['posicao']:>3}. {t['nome']:<20} {t['pontos']:>4} pts ({t['exatos']} exatos)")
 
 
 def _coletar_odds() -> None:

@@ -72,6 +72,22 @@ def montar_dados(temporada: int) -> dict:
         "calibracao": calib,
         "link_atualizar": LINK_ATUALIZAR,
         "simulador": _dados_simulador(base, temporada, ultima),
+        "bolao": _dados_bolao(base),
+    }
+
+
+def _dados_bolao(base: pd.DataFrame) -> dict | None:
+    arq = DADOS / "bolao" / "config.json"
+    if not arq.exists():
+        return None
+    cfg = json.loads(arq.read_text(encoding="utf-8"))
+    j = base[(base["temporada"] == cfg["temporada"]) & (base["rodada"] == cfg["rodada"])]
+    return {
+        "inicio": cfg["inicio"],
+        "form": (cfg.get("form_url") or "").replace("/viewform", "/formResponse").split("?")[0],
+        "entry_nome": cfg.get("entry_nome", ""), "entry_palpite": cfg.get("entry_palpite", ""),
+        "ranking_url": f"https://raw.githubusercontent.com/{REPO}/main/data/bolao/ranking.json",
+        "jogos": [[r.mandante, r.visitante] for r in j.itertuples(index=False)],
     }
 
 
@@ -206,6 +222,31 @@ com os campeões das copas, que o modelo não simula.</p>
 <p class="legenda">Barra: vitória do mandante · empate · vitória do visitante.
 "Mercado" = odds sem a margem da casa (Pinnacle ou Betfair quando disponíveis);
 "modelo" = Dixon-Coles, usado quando o jogo ainda não tem odds.</p>
+
+<div id="bolao-sec">
+<h2>Bolão da última rodada</h2>
+<div class="cards">
+<div class="card"><h3>Seu palpite</h3>
+  <div id="bolao-form">
+    <label class="tag" for="bolao-nome">Seu nome</label>
+    <input id="bolao-nome" maxlength="40" style="width:100%; margin:4px 0 8px; padding:8px; font:inherit;
+      border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg)">
+    <div id="bolao-jogos"></div>
+    <div class="acoes" style="margin:12px 0 0">
+      <button class="botao" id="bolao-enviar" type="button">Enviar palpite</button>
+      <span class="tag" id="bolao-status"></span>
+    </div>
+    <p class="tag">Pode reenviar até o início da rodada: vale o último envio com o mesmo nome.
+    Pontos: placar exato 20 · acertou o empate 12 · vencedor + gols de um time 10 · só o vencedor 8.</p>
+  </div>
+</div>
+<div class="card"><h3>Ranking <span class="tag" id="bolao-atual"></span></h3>
+  <div id="bolao-placares"></div>
+  <div class="tabela-wrap" style="margin-top:10px"><table id="bolao-ranking"></table></div>
+  <p class="tag">Atualiza a cada 5 minutos durante os jogos. Toque num nome para ver os palpites.</p>
+</div>
+</div>
+</div>
 
 <h2>Simule você mesmo</h2>
 <div class="card" id="sim">
@@ -571,6 +612,80 @@ function fundo(p, cor) {
     caixa.querySelectorAll('input').forEach(i => i.value = '');
     document.getElementById('sim-res-wrap').style.display = 'none';
     document.getElementById('sim-status').textContent = ''; });
+})();
+
+(function bolao() {
+  const B = D.bolao, sec = document.getElementById('bolao-sec');
+  if (!B || !B.jogos.length) { sec.style.display = 'none'; return; }
+  const inicio = new Date(B.inicio + '-03:00');
+  const aberto = () => new Date() < inicio;
+  const caixa = document.getElementById('bolao-jogos');
+  const k = (m, v) => m + '|' + v;
+  B.jogos.forEach(([m, v], i) => {
+    const l = el('div', {class: 'sim-jogo'});
+    l.append(el('span', {class: 'm'}, m),
+      el('input', {type: 'number', min: 0, max: 20, inputmode: 'numeric', id: `bl-a-${i}`}),
+      el('span', {}, 'x'), el('input', {type: 'number', min: 0, max: 20, inputmode: 'numeric', id: `bl-b-${i}`}),
+      el('span', {}, v));
+    caixa.append(l);
+  });
+  const st = document.getElementById('bolao-status'), btn = document.getElementById('bolao-enviar');
+  const fecha = () => { btn.disabled = true; btn.style.opacity = .5;
+    st.textContent = 'Palpites encerrados: a rodada começou.'; };
+  if (!aberto()) fecha();
+  else st.textContent = `Fecha em ${inicio.toLocaleString('pt-BR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'})}`;
+  if (!B.form || !B.entry_nome) { btn.disabled = true; btn.style.opacity = .5; st.textContent = 'Bolão ainda sendo configurado.'; }
+  btn.addEventListener('click', async () => {
+    if (!aberto()) return fecha();
+    const nome = document.getElementById('bolao-nome').value.trim();
+    if (!nome) { st.textContent = 'Digite seu nome.'; return; }
+    const palp = {};
+    for (let i = 0; i < B.jogos.length; i++) {
+      const a = document.getElementById(`bl-a-${i}`).value, b = document.getElementById(`bl-b-${i}`).value;
+      if (a === '' || b === '') { st.textContent = `Falta o placar de ${B.jogos[i][0]} x ${B.jogos[i][1]}.`; return; }
+      palp[k(...B.jogos[i])] = [+a, +b];
+    }
+    const fd = new FormData(); fd.append(B.entry_nome, nome); fd.append(B.entry_palpite, JSON.stringify(palp));
+    btn.disabled = true; st.textContent = 'Enviando…';
+    try { await fetch(B.form, {method: 'POST', mode: 'no-cors', body: fd});
+      st.textContent = `Palpite de ${nome} enviado ✔ Aparece no ranking na próxima atualização.`;
+    } catch (e) { st.textContent = 'Não consegui enviar. Verifique a internet e tente de novo.'; }
+    btn.disabled = false;
+  });
+
+  const nomeJogo = j => `${j.mandante} x ${j.visitante}`;
+  async function carregar() {
+    let R;
+    try { R = await (await fetch(B.ranking_url + '?t=' + Date.now(), {cache: 'no-store'})).json(); }
+    catch (e) { document.getElementById('bolao-atual').textContent = '(ainda sem ranking)'; return; }
+    document.getElementById('bolao-atual').textContent =
+      '· ' + new Date(R.atualizado_em).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+    const pl = document.getElementById('bolao-placares'); pl.innerHTML = '';
+    for (const j of R.jogos) {
+      const l = el('div', {class: 'barra', style: 'grid-template-columns:1fr auto auto'});
+      l.append(el('span', {}, nomeJogo(j)), el('strong', {}, j.placar ? j.placar.join(' x ') : '–'),
+        el('span', {class: 'tag'}, j.status === 'fim' ? 'fim' : j.status === 'ao_vivo' ? 'ao vivo' : ''));
+      pl.append(l);
+    }
+    const t = document.getElementById('bolao-ranking'); t.innerHTML = '';
+    const cab = el('tr'); ['#', 'Participante', 'Pts', 'Exatos'].forEach((x, i) => cab.append(el('th', {class: i === 1 ? 'time' : ''}, x)));
+    t.append(cab);
+    if (!R.ranking.length) { const tr = el('tr'); tr.append(el('td', {colspan: 4, class: 'time'}, 'Nenhum palpite ainda.')); t.append(tr); }
+    for (const p of R.ranking) {
+      const tr = el('tr', {style: 'cursor:pointer'});
+      tr.append(el('td', {}, p.posicao), el('td', {class: 'time'}, p.nome), el('td', {}, p.pontos), el('td', {}, p.exatos));
+      const det = el('tr', {style: 'display:none'});
+      const td = el('td', {colspan: 4, class: 'time', style: 'white-space:normal'});
+      for (const [chv, d] of Object.entries(p.jogos)) {
+        const [m, v] = chv.split('|');
+        td.append(el('div', {class: 'tag'}, `${m} ${d.palpite[0]} x ${d.palpite[1]} ${v}` + (d.pontos === null ? '' : ` → ${d.pontos} pts`)));
+      }
+      det.append(td);
+      tr.addEventListener('click', () => det.style.display = det.style.display ? '' : 'none');
+      t.append(tr, det);
+    }
+  }
+  carregar(); setInterval(carregar, 60000);
 })();
 </script>
 </body>

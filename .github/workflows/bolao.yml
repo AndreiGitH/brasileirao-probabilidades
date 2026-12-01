@@ -1,0 +1,45 @@
+# Bolão: atualiza placares e ranking a cada 5 minutos durante a rodada.
+# Iniciar manualmente (Run workflow) pouco antes do primeiro jogo; para sozinho
+# quando todos os jogos terminarem ou após ~4h30.
+name: Bolão ao vivo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 0 3 12 *"   # 21:15 de 02/12 em Brasília (pode atrasar; o manual é o garantido)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bolao
+  cancel-in-progress: true
+
+jobs:
+  ao-vivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      TZ: America/Sao_Paulo
+      FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --frozen
+      - name: Atualizar a cada 5 minutos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 54); do
+            git pull -q --rebase || true
+            uv run brasileirao bolao || echo "falha nesta rodada de atualização"
+            git add data/bolao/ranking.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Bolão: ranking $(date +%H:%M)"
+              git push -q || (git pull -q --rebase && git push -q) || true
+            fi
+            if python3 -c "import json,sys; j=json.load(open('data/bolao/ranking.json'))['jogos']; sys.exit(0 if j and all(x.get('status')=='fim' for x in j) else 1)"; then
+              echo "Todos os jogos terminaram."; break
+            fi
+            sleep 300
+          done

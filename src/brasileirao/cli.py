@@ -99,7 +99,8 @@ def _simular(temporada: int, data: str, n: int, seed: int | None) -> None:
     jogos = dados.carregar()
     prev, p = entradas.entradas(jogos, temporada, data, hp["xi"], hp["ridge"])
     jogados = jogos[(jogos["temporada"] == temporada) & jogos["gols_mandante"].notna()]
-    r = simulacao.simular(jogados, prev, p.rho, n_sim=n, seed=seed)
+    r = simulacao.simular(jogados, prev, p.rho, n_sim=n, seed=seed,
+                          cartoes=dados.carregar_cartoes(temporada))
     res = r.resumo()
     origem = prev["origem"].value_counts().to_dict()
 

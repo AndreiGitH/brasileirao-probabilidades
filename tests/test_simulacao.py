@@ -79,3 +79,15 @@ def test_somas_das_probabilidades():
     dist = r.distribuicao()
     assert np.allclose(dist.sum(axis=0), 1) and np.allclose(dist.sum(axis=1), 1)
     assert r.resumo(z=2)["rebaixamento"].sum() == pytest.approx(2.0)
+
+
+def test_cartoes_desempatam_empate_total():
+    # A e B idênticos em tudo e sem confronto direto; B tem bem menos cartões.
+    jog = _jogos([("A", "X", 1, 0), ("B", "Y", 1, 0), ("X", "Y", 0, 0)])
+    cart = {"A": {"amarelos": 90, "vermelhos": 10, "jogos": 3},
+            "B": {"amarelos": 10, "vermelhos": 1, "jogos": 3}}
+    r = simulacao.simular(jog, VAZIO, rho=0.0, n_sim=500, seed=1, cartoes=cart)
+    i_a, i_b = r.times.index("A"), r.times.index("B")
+    assert (r.posicoes[:, i_b] < r.posicoes[:, i_a]).all()
+    sem = simulacao.simular(jog, VAZIO, rho=0.0, n_sim=4000, seed=1)
+    assert 0.4 < (sem.posicoes[:, i_b] < sem.posicoes[:, i_a]).mean() < 0.6  # sem cartões: sorteio

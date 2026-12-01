@@ -72,7 +72,8 @@ Base única em `data/processed/jogos.csv` (versionada). Formato em
 ## Simulação (Fase 4)
 - `modelo/simulacao.py`: sorteia placares da matriz DC (λ, μ do mercado ou do DC),
   ordena por pts > vitórias > saldo > gols pró > confronto direto (só empate de 2)
-  > sorteio (cartões indisponíveis). 100 mil simulações em ~0,5 s.
+  > cartões (menos vermelhos, depois menos amarelos; `data/manual/cartoes.csv`, cartões
+  dos jogos restantes sorteados por Poisson com a média do clube) > sorteio. 100 mil simulações em ~0,5 s.
 - Saída: título, G4, G5, G6 (Libertadores 2026: 4 vagas diretas + 1 preliminar; o
   número de vagas pode mudar com campeões de copas, que não simulamos), rebaixamento (Z4), pontos e
   posição médios. Gravada em `data/processed/simulacoes/<data>.csv`.
@@ -94,6 +95,11 @@ Base única em `data/processed/jogos.csv` (versionada). Formato em
   faixas 0-20% → 6,6% observado (8,2% previsto), 80-100% → 90,7% (90,6%).
 - Decisão mantida: mercado onde houver odds, DC no resto. Arquivos em
   `data/processed/backtest/`.
+
+## Dados manuais
+- `data/manual/resultados.csv`: placares informados pelo usuário enquanto a fonte não
+  publica; a fonte prevalece e divergências geram aviso.
+- `data/manual/cartoes.csv`: cartões por clube (só os que o usuário informou).
 
 ## Painel (Fase 6)
 - `uv run brasileirao painel` gera `painel/index.html`: página única, sem

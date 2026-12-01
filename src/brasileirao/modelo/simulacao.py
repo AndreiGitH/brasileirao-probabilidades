@@ -87,8 +87,15 @@ def _campanha_atual(jogados: pd.DataFrame, idx: dict[str, int]):
 
 
 def simular(jogados: pd.DataFrame, restantes: pd.DataFrame, rho: float,
-            n_sim: int = 100_000, seed: int | None = 0) -> Resultado:
-    """`restantes` precisa das colunas mandante, visitante, lambda, mu."""
+            n_sim: int = 100_000, seed: int | None = 0,
+            cartoes: dict[str, dict] | None = None) -> Resultado:
+    """`restantes` precisa das colunas mandante, visitante, lambda, mu.
+
+    `cartoes` (opcional): {clube: {"amarelos", "vermelhos", "jogos"}} até agora.
+    Usado no desempate depois do confronto direto: menos vermelhos, depois menos
+    amarelos. Os cartões dos jogos restantes são sorteados (Poisson com a média
+    do próprio clube). Clube sem dado de cartões cai direto no sorteio.
+    """
     rng = np.random.default_rng(seed)
     times = sorted(set(jogados["mandante"]) | set(jogados["visitante"])
                    | set(restantes["mandante"]) | set(restantes["visitante"]))
@@ -123,14 +130,23 @@ def simular(jogados: pd.DataFrame, restantes: pd.DataFrame, rho: float,
     chave = ((pts.astype(np.int64) * 100 + vit) * 1000 + (sg + 500)) * 1000 + gp
     sorteio = rng.random((n_sim, n_t))
     ordem = np.lexsort((sorteio, -chave), axis=1)  # última chave = primária
-    _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx)
+    _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx, cartoes or {}, rng)
 
     posicoes = np.empty_like(ordem)
     np.put_along_axis(posicoes, ordem, np.arange(1, n_t + 1)[None, :], axis=1)
     return Resultado(times, posicoes, pts)
 
 
-def _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx) -> None:
+def _cartoes_finais(time: str, cartoes: dict, n_restantes: int, rng) -> tuple[int, int]:
+    c = cartoes[time]
+    jogos = max(int(c["jogos"]), 1)
+    ver = int(c["vermelhos"]) + int(rng.poisson(c["vermelhos"] / jogos * n_restantes))
+    am = int(c["amarelos"]) + int(rng.poisson(c["amarelos"] / jogos * n_restantes))
+    return ver, am
+
+
+def _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx,
+                      cartoes=None, rng=None) -> None:
     """Onde exatamente dois clubes empatam em tudo, o confronto direto decide.
 
     Altera `ordem` no lugar. Empates de 3+ clubes seguem para o sorteio
@@ -156,6 +172,8 @@ def _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx) -> None:
         fixos[(w, m)] = fixos.get((w, m), 0) + (3 if b > a else 1 if a == b else 0)
     im = restantes["mandante"].map(idx).to_numpy()
     iv = restantes["visitante"].map(idx).to_numpy()
+    nomes = {i: t for t, i in idx.items()}
+    n_rest = np.bincount(np.concatenate([im, iv]).astype(int), minlength=len(idx))
 
     for s, p in zip(sims, ps):
         x, y = ordem[s, p], ordem[s, p + 1]
@@ -170,3 +188,9 @@ def _confronto_direto(ordem, chave, jogados, restantes, gm, gv, idx) -> None:
                 px, py = px + pts_fora, py + pts_casa
         if py > px:
             ordem[s, p], ordem[s, p + 1] = y, x
+        elif px == py and cartoes and nomes[x] in cartoes and nomes[y] in cartoes:
+            vx, ax = _cartoes_finais(nomes[x], cartoes, int(n_rest[x]), rng)
+            vy, ay = _cartoes_finais(nomes[y], cartoes, int(n_rest[y]), rng)
+            sorteio_b = (vy, ay) == (vx, ax) and rng.random() < 0.5
+            if (vy, ay) < (vx, ax) or sorteio_b:
+                ordem[s, p], ordem[s, p + 1] = y, x

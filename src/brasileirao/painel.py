@@ -97,7 +97,11 @@ def _dados_simulador(base: pd.DataFrame, temporada: int, ultima: str) -> dict:
             h2h[f"{eu}|{ele}"] = h2h.get(f"{eu}|{ele}", 0) + pts
     rho = dc.ajustar(base, pd.Timestamp(ultima) + pd.Timedelta(days=1), xi=hp["xi"],
                      ridge=hp["ridge"]).rho
-    return {"campanha": campanha, "h2h": h2h, "rho": rho}
+    restantes = temp[temp["gols_mandante"].isna()]
+    n_rest = pd.concat([restantes["mandante"], restantes["visitante"]]).value_counts()
+    cartoes = {t: {**c, "rest": int(n_rest.get(t, 0))}
+               for t, c in dados.carregar_cartoes(temporada).items()}
+    return {"campanha": campanha, "h2h": h2h, "rho": rho, "cartoes": cartoes}
 
 
 def gerar(temporada: int, saida: Path = SAIDA) -> Path:
@@ -492,13 +496,19 @@ function fundo(p, cor) {
     return [c[lo][1], c[lo][2]]; };
   const pt = (a, b) => a > b ? 3 : a === b ? 1 : 0;
   const times = Object.keys(S.campanha);
+  const poisson = l => { if (l <= 0) return 0; const L = Math.exp(-l); let k = 0, p = 1;
+    do { k++; p *= Math.random(); } while (p > L); return k - 1; };
+  const cartoesFinais = t => { const c = S.cartoes[t], j = Math.max(c.jogos, 1);
+    return [c.vermelhos + poisson(c.vermelhos / j * c.rest), c.amarelos + poisson(c.amarelos / j * c.rest)]; };
+  let usouCartao = 0;
 
   function rodar() {
     const fixos = rest.map((j, k) => {
       const a = document.getElementById(`sg-a-${k}`).value, b = document.getElementById(`sg-b-${k}`).value;
       return a !== '' && b !== '' ? [+a, +b] : null; });
     const livres = fixos.filter(f => !f).length;
-    const N = livres ? 20000 : 1;
+    const N = 20000;
+    usouCartao = 0;
     const cont = Object.fromEntries(times.map(t => [t, {pos: new Array(times.length).fill(0), pts: 0}]));
     for (let s = 0; s < N; s++) {
       const c = Object.fromEntries(times.map(t => [t, {...S.campanha[t]}]));
@@ -520,7 +530,13 @@ function fundo(p, cor) {
         if (!igual(i, i + 1) || (i > 0 && igual(i - 1, i)) || (i + 2 < ord.length && igual(i + 1, i + 2))) continue;
         const x = ord[i][0], y = ord[i + 1][0];
         const px = (S.h2h[x + '|' + y] || 0) + (h[x + '|' + y] || 0), py = (S.h2h[y + '|' + x] || 0) + (h[y + '|' + x] || 0);
-        if (py > px) [ord[i], ord[i + 1]] = [ord[i + 1], ord[i]];
+        if (py > px) { [ord[i], ord[i + 1]] = [ord[i + 1], ord[i]]; continue; }
+        if (px === py && S.cartoes[x] && S.cartoes[y]) {
+          const cx = cartoesFinais(x), cy = cartoesFinais(y);
+          usouCartao++;
+          if (cy[0] < cx[0] || (cy[0] === cx[0] && cy[1] < cx[1])) [ord[i], ord[i + 1]] = [ord[i + 1], ord[i]];
+          else if (cy[0] === cx[0] && cy[1] === cx[1] && Math.random() < 0.5) [ord[i], ord[i + 1]] = [ord[i + 1], ord[i]];
+        }
       }
       ord.forEach(([t], i) => { cont[t].pos[i]++; cont[t].pts += c[t].pts; });
     }
@@ -537,7 +553,7 @@ function fundo(p, cor) {
     res.forEach((r, i) => {
       const tr = el('tr');
       tr.append(el('td', {}, i + 1), el('td', {class: 'time'}, r.time),
-        el('td', {}, livres ? r.pts.toFixed(1).replace('.', ',') : r.pts));
+        el('td', {}, livres ? r.pts.toFixed(1).replace('.', ',') : Math.round(r.pts)));
       for (const [campo, cor] of [['titulo', '--ouro'], ['g4', '--azul'], ['g5', '--azul'], ['g6', '--azul'],
                                   ['g7', '--azul'], ['z4', '--vermelho']]) {
         const td = el('td', {class: 'p'}, pct(r[campo])); td.style.background = fundo(r[campo], cor); tr.append(td);
@@ -545,9 +561,10 @@ function fundo(p, cor) {
       t.append(tr);
     });
     document.getElementById('sim-res-wrap').style.display = '';
-    document.getElementById('sim-status').textContent = livres
+    const nota = usouCartao ? ` · em ${pct(usouCartao / N)} das simulações um empate total foi decidido por cartões` : '';
+    document.getElementById('sim-status').textContent = (livres
       ? `${N.toLocaleString('pt-BR')} simulações · ${livres} jogo(s) sorteado(s)`
-      : 'Todos os placares definidos: classificação final';
+      : 'Todos os placares definidos') + nota;
   }
   document.getElementById('sim-rodar').addEventListener('click', rodar);
   document.getElementById('sim-limpar').addEventListener('click', () => {

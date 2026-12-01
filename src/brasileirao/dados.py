@@ -158,3 +158,17 @@ def aplicar_manuais(jogos: pd.DataFrame, arquivo=MANUAL) -> pd.DataFrame:
                         m, v, out.at[i, "gols_mandante"], out.at[i, "gols_visitante"],
                         r.gols_mandante, r.gols_visitante)
     return out
+
+
+CARTOES = DADOS / "manual" / "cartoes.csv"
+
+
+def carregar_cartoes(temporada: int) -> dict[str, dict]:
+    """Cartões por clube (data/manual/cartoes.csv), usados no desempate."""
+    if not CARTOES.exists():
+        return {}
+    from .times import padronizar
+    df = pd.read_csv(CARTOES)
+    df = df[df["temporada"] == temporada]
+    return {padronizar(r.time): {"amarelos": int(r.amarelos), "vermelhos": int(r.vermelhos),
+                                 "jogos": int(r.jogos)} for r in df.itertuples(index=False)}

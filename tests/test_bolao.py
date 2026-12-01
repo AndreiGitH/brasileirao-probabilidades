@@ -51,3 +51,8 @@ def test_empatados_dividem_posicao():
             for n, pl in [("Ana", (1, 0)), ("Bia", (1, 0)), ("Caio", (0, 1))]]
     r = bolao.ranking(palp, {"A|B": {"placar": [1, 0]}})
     assert [x["posicao"] for x in r] == [1, 1, 3]
+
+
+def test_descartar_palpites_antigos_de_um_nome():
+    p = bolao.ler_palpites(CSV, datetime(2026, 12, 2, 21, 30), {"ana": "2026-12-01T12:30:00"})
+    assert p == []

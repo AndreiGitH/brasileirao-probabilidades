@@ -58,7 +58,8 @@ def config() -> dict:
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
 
-def ler_palpites(conteudo: str, inicio: datetime) -> list[dict]:
+def ler_palpites(conteudo: str, inicio: datetime,
+                 descartar_ate: dict[str, str] | None = None) -> list[dict]:
     """CSV publicado da planilha do formulário: Carimbo de data/hora, Nome, Palpite.
 
     Vale o último envio de cada nome feito ANTES do início da rodada.
@@ -83,6 +84,9 @@ def ler_palpites(conteudo: str, inicio: datetime) -> list[dict]:
             continue
         nome = " ".join(r[1].split())
         k = nome.lower()
+        limite = (descartar_ate or {}).get(k)
+        if limite and quando <= datetime.fromisoformat(limite):
+            continue  # palpite apagado a pedido (envios posteriores valem)
         if k not in por_nome or quando >= por_nome[k]["quando"]:
             por_nome[k] = {"nome": nome, "quando": quando, "palpites": palp}
     return list(por_nome.values())
@@ -161,7 +165,7 @@ def atualizar() -> dict:
         "atualizado_em": datetime.now(UTC).isoformat(timespec="seconds"),
         "inicio": cfg["inicio"],
         "jogos": list(jogos.values()),
-        "ranking": ranking(ler_palpites(csv_txt, inicio), jogos),
+        "ranking": ranking(ler_palpites(csv_txt, inicio, cfg.get("descartar_ate")), jogos),
     }
     PASTA.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")

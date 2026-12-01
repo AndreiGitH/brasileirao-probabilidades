@@ -216,6 +216,8 @@ details { margin-top:8px; }
 <div class="card"><h3>Ranking <span class="tag" id="bolao-atual"></span></h3>
   <div id="bolao-placares"></div>
   <div class="tabela-wrap" style="margin-top:10px"><table id="bolao-ranking"></table></div>
+  <div class="acoes" style="margin:10px 0 0"><a class="botao" id="bolao-whats" target="_blank" rel="noopener"
+    style="background:#25D366">Compartilhar no WhatsApp</a></div>
   <p class="tag">Atualiza a cada 5 minutos durante os jogos. Toque num nome para ver os palpites.</p>
 </div>
 </div>
@@ -687,6 +689,15 @@ function fundo(p, cor) {
         el('span', {class: 'tag'}, j.status === 'fim' ? 'fim' : j.status === 'ao_vivo' ? 'ao vivo' : ''));
       pl.append(l);
     }
+    const linhasJ = R.jogos.filter(j => j.placar).map(j =>
+      `${j.status === 'ao_vivo' ? '🟢' : '✅'} ${j.mandante} ${j.placar[0]} x ${j.placar[1]} ${j.visitante}`);
+    const medalha = ['🥇', '🥈', '🥉'];
+    const top = R.ranking.slice(0, 5).map(p => `${medalha[p.posicao - 1] || p.posicao + 'º'} ${p.nome} · ${p.pontos} pts`);
+    const txt = ['⚽ *Bolão da última rodada*',
+      linhasJ.length ? linhasJ.join('\n') : 'Jogos ainda não começaram.', '',
+      '*Ranking*', top.length ? top.join('\n') : 'Nenhum palpite ainda.', '',
+      location.href.split('#')[0]].join('\n');
+    document.getElementById('bolao-whats').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
     const t = document.getElementById('bolao-ranking'); t.innerHTML = '';
     const cab = el('tr'); ['#', 'Participante', 'Pts', 'Exatos'].forEach((x, i) => cab.append(el('th', {class: i === 1 ? 'time' : ''}, x)));
     t.append(cab);

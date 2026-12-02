@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T16:59:48+00:00",
+ "atualizado_em": "2026-12-02T17:01:33+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
@@ -152,6 +152,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -232,6 +233,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -312,6 +314,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -392,6 +395,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -472,6 +476,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -552,6 +557,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {
@@ -632,6 +638,98 @@
     }
    },
    "n_envios": 2,
+   "envios": [
+    {
+     "quando": "01/12 15:10",
+     "palpites": {
+      "Athletico-PR|São Paulo": [
+       1,
+       0
+      ],
+      "Bahia|Atlético-MG": [
+       1,
+       1
+      ],
+      "Bragantino|Fluminense": [
+       1,
+       0
+      ],
+      "Cruzeiro|Internacional": [
+       2,
+       1
+      ],
+      "Flamengo|Chapecoense": [
+       2,
+       0
+      ],
+      "Grêmio|Mirassol": [
+       2,
+       0
+      ],
+      "Palmeiras|Coritiba": [
+       1,
+       0
+      ],
+      "Remo|Corinthians": [
+       0,
+       1
+      ],
+      "Santos|Botafogo": [
+       1,
+       1
+      ],
+      "Vasco|Vitória": [
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "quando": "01/12 15:10",
+     "palpites": {
+      "Athletico-PR|São Paulo": [
+       1,
+       0
+      ],
+      "Bahia|Atlético-MG": [
+       1,
+       1
+      ],
+      "Bragantino|Fluminense": [
+       1,
+       0
+      ],
+      "Cruzeiro|Internacional": [
+       2,
+       1
+      ],
+      "Flamengo|Chapecoense": [
+       2,
+       0
+      ],
+      "Grêmio|Mirassol": [
+       2,
+       0
+      ],
+      "Palmeiras|Coritiba": [
+       1,
+       0
+      ],
+      "Remo|Corinthians": [
+       0,
+       1
+      ],
+      "Santos|Botafogo": [
+       1,
+       1
+      ],
+      "Vasco|Vitória": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
    "posicao": 1
   },
   {
@@ -712,6 +810,7 @@
     }
    },
    "n_envios": 1,
+   "envios": [],
    "posicao": 1
   }
  ]

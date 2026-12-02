@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T17:01:33+00:00",
+ "atualizado_em": "2026-12-02T19:19:48+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
@@ -228,6 +228,87 @@
      "palpite": [
       2,
       1
+     ],
+     "pontos": null
+    }
+   },
+   "n_envios": 1,
+   "envios": [],
+   "posicao": 1
+  },
+  {
+   "nome": "Brandão",
+   "pontos": 0,
+   "exatos": 0,
+   "enviado": "02/12 14:31",
+   "jogos": {
+    "Athletico-PR|São Paulo": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": null
+    },
+    "Bahia|Atlético-MG": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": null
+    },
+    "Bragantino|Fluminense": {
+     "palpite": [
+      1,
+      2
+     ],
+     "pontos": null
+    },
+    "Cruzeiro|Internacional": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Flamengo|Chapecoense": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": null
+    },
+    "Grêmio|Mirassol": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Palmeiras|Coritiba": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Remo|Corinthians": {
+     "palpite": [
+      1,
+      1
+     ],
+     "pontos": null
+    },
+    "Santos|Botafogo": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": null
+    },
+    "Vasco|Vitória": {
+     "palpite": [
+      1,
+      2
      ],
      "pontos": null
     }
@@ -637,99 +718,8 @@
      "pontos": null
     }
    },
-   "n_envios": 2,
-   "envios": [
-    {
-     "quando": "01/12 15:10",
-     "palpites": {
-      "Athletico-PR|São Paulo": [
-       1,
-       0
-      ],
-      "Bahia|Atlético-MG": [
-       1,
-       1
-      ],
-      "Bragantino|Fluminense": [
-       1,
-       0
-      ],
-      "Cruzeiro|Internacional": [
-       2,
-       1
-      ],
-      "Flamengo|Chapecoense": [
-       2,
-       0
-      ],
-      "Grêmio|Mirassol": [
-       2,
-       0
-      ],
-      "Palmeiras|Coritiba": [
-       1,
-       0
-      ],
-      "Remo|Corinthians": [
-       0,
-       1
-      ],
-      "Santos|Botafogo": [
-       1,
-       1
-      ],
-      "Vasco|Vitória": [
-       1,
-       1
-      ]
-     }
-    },
-    {
-     "quando": "01/12 15:10",
-     "palpites": {
-      "Athletico-PR|São Paulo": [
-       1,
-       0
-      ],
-      "Bahia|Atlético-MG": [
-       1,
-       1
-      ],
-      "Bragantino|Fluminense": [
-       1,
-       0
-      ],
-      "Cruzeiro|Internacional": [
-       2,
-       1
-      ],
-      "Flamengo|Chapecoense": [
-       2,
-       0
-      ],
-      "Grêmio|Mirassol": [
-       2,
-       0
-      ],
-      "Palmeiras|Coritiba": [
-       1,
-       0
-      ],
-      "Remo|Corinthians": [
-       0,
-       1
-      ],
-      "Santos|Botafogo": [
-       1,
-       1
-      ],
-      "Vasco|Vitória": [
-       1,
-       1
-      ]
-     }
-    }
-   ],
+   "n_envios": 1,
+   "envios": [],
    "posicao": 1
   },
   {

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T00:40:19+00:00",
+ "atualizado_em": "2026-12-02T16:54:36+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
@@ -463,6 +463,85 @@
      "palpite": [
       2,
       1
+     ],
+     "pontos": null
+    }
+   },
+   "posicao": 1
+  },
+  {
+   "nome": "Danilo PALMEIRAS PORRAAAAA!!!",
+   "pontos": 0,
+   "exatos": 0,
+   "enviado": "02/12 11:50",
+   "jogos": {
+    "Athletico-PR|São Paulo": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Bahia|Atlético-MG": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": null
+    },
+    "Bragantino|Fluminense": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": null
+    },
+    "Cruzeiro|Internacional": {
+     "palpite": [
+      0,
+      1
+     ],
+     "pontos": null
+    },
+    "Flamengo|Chapecoense": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": null
+    },
+    "Grêmio|Mirassol": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Palmeiras|Coritiba": {
+     "palpite": [
+      0,
+      1
+     ],
+     "pontos": null
+    },
+    "Remo|Corinthians": {
+     "palpite": [
+      0,
+      1
+     ],
+     "pontos": null
+    },
+    "Santos|Botafogo": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": null
+    },
+    "Vasco|Vitória": {
+     "palpite": [
+      2,
+      0
      ],
      "pontos": null
     }

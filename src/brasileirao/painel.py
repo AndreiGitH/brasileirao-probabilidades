@@ -692,7 +692,7 @@ function fundo(p, cor) {
     const linhasJ = R.jogos.filter(j => j.placar).map(j =>
       `${j.status === 'ao_vivo' ? '🟢' : '✅'} ${j.mandante} ${j.placar[0]} x ${j.placar[1]} ${j.visitante}`);
     const medalha = ['🥇', '🥈', '🥉'];
-    const top = R.ranking.slice(0, 5).map(p => `${medalha[p.posicao - 1] || p.posicao + 'º'} ${p.nome} · ${p.pontos} pts`);
+    const top = R.ranking.map(p => `${medalha[p.posicao - 1] || p.posicao + 'º'} ${p.nome} · ${p.pontos} pts`);
     const txt = ['⚽ *Bolão da última rodada*',
       linhasJ.length ? linhasJ.join('\n') : 'Jogos ainda não começaram.', '',
       '*Ranking*', top.length ? top.join('\n') : 'Nenhum palpite ainda.', '',

@@ -1,5 +1,5 @@
 {
- "atualizado_em": "2026-12-02T16:54:36+00:00",
+ "atualizado_em": "2026-12-02T16:59:48+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
@@ -151,6 +151,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -230,6 +231,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -309,6 +311,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -388,6 +391,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -467,6 +471,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -546,6 +551,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   },
   {
@@ -625,6 +631,7 @@
      "pontos": null
     }
    },
+   "n_envios": 2,
    "posicao": 1
   },
   {
@@ -704,6 +711,7 @@
      "pontos": null
     }
    },
+   "n_envios": 1,
    "posicao": 1
   }
  ]

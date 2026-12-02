@@ -87,8 +87,12 @@ def ler_palpites(conteudo: str, inicio: datetime,
         limite = (descartar_ate or {}).get(k)
         if limite and quando <= datetime.fromisoformat(limite):
             continue  # palpite apagado a pedido (envios posteriores valem)
+        anteriores = por_nome.get(k, {}).get("envios", [])
+        envios = sorted([*anteriores, {"quando": quando.strftime("%d/%m %H:%M"), "palpites": palp}],
+                        key=lambda e: e["quando"])
         if k not in por_nome or quando >= por_nome[k]["quando"]:
             por_nome[k] = {"nome": nome, "quando": quando, "palpites": palp}
+        por_nome[k]["envios"] = envios
     return list(por_nome.values())
 
 
@@ -135,7 +139,8 @@ def ranking(palpites: list[dict], jogos: dict[str, dict]) -> list[dict]:
                 exatos += pt == 20
             detalhes[k] = {"palpite": list(palp), "pontos": pt}
         tabela.append({"nome": p["nome"], "pontos": total, "exatos": exatos,
-                       "enviado": p["quando"].strftime("%d/%m %H:%M"), "jogos": detalhes})
+                       "enviado": p["quando"].strftime("%d/%m %H:%M"), "jogos": detalhes,
+                       "n_envios": len(p.get("envios", [1]))})
     tabela.sort(key=lambda x: (-x["pontos"], x["nome"].lower()))
     # Empatados em pontos dividem a posição (regra do prêmio): 1, 1, 3...
     for i, t in enumerate(tabela, 1):

@@ -86,7 +86,7 @@ def _dados_bolao(base: pd.DataFrame) -> dict | None:
         "inicio": cfg["inicio"],
         "form": (cfg.get("form_url") or "").replace("/viewform", "/formResponse").split("?")[0],
         "entry_nome": cfg.get("entry_nome", ""), "entry_palpite": cfg.get("entry_palpite", ""),
-        "ranking_url": f"https://raw.githubusercontent.com/{REPO}/main/data/bolao/ranking.json",
+        "ranking_url": f"https://api.github.com/repos/{REPO}/contents/data/bolao/ranking.json?ref=main",
         "jogos": [[r.mandante, r.visitante] for r in j.itertuples(index=False)],
     }
 
@@ -678,7 +678,7 @@ function fundo(p, cor) {
   const nomeJogo = j => `${j.mandante} x ${j.visitante}`;
   async function carregar() {
     let R;
-    try { R = await (await fetch(B.ranking_url + '?t=' + Date.now(), {cache: 'no-store'})).json(); }
+    try { R = await (await fetch(B.ranking_url, {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}})).json(); }
     catch (e) { document.getElementById('bolao-atual').textContent = '(ainda sem ranking)'; return; }
     document.getElementById('bolao-atual').textContent =
       '· ' + new Date(R.atualizado_em).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});

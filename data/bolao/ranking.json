@@ -181,14 +181,14 @@
    "gp": 37
   }
  ],
- "atualizado_em": "2026-12-03T02:34:23+00:00",
+ "atualizado_em": "2026-12-03T02:36:27+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
    "mandante": "Athletico-PR",
    "visitante": "São Paulo",
    "inicio": "2026-12-03T00:30:00Z",
-   "status": "ao_vivo",
+   "status": "fim",
    "placar": [
     1,
     1
@@ -208,7 +208,7 @@
    "mandante": "Bragantino",
    "visitante": "Fluminense",
    "inicio": "2026-12-03T00:30:00Z",
-   "status": "ao_vivo",
+   "status": "fim",
    "placar": [
     2,
     1

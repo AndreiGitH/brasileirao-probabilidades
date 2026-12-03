@@ -105,8 +105,8 @@
    "pts": 47,
    "j": 38,
    "v": 12,
-   "sg": 1,
-   "gp": 45
+   "sg": 2,
+   "gp": 46
   },
   {
    "pos": 13,
@@ -168,7 +168,7 @@
    "pts": 32,
    "j": 38,
    "v": 7,
-   "sg": -23,
+   "sg": -24,
    "gp": 42
   },
   {
@@ -181,7 +181,7 @@
    "gp": 37
   }
  ],
- "atualizado_em": "2026-12-03T02:09:28+00:00",
+ "atualizado_em": "2026-12-03T02:11:33+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {
@@ -261,7 +261,7 @@
    "status": "ao_vivo",
    "placar": [
     0,
-    1
+    2
    ]
   },
   {
@@ -288,8 +288,8 @@
  "ranking": [
   {
    "nome": "Alexandre",
-   "pontos": 92,
-   "exatos": 2,
+   "pontos": 82,
+   "exatos": 1,
    "enviado": "01/12 13:29",
    "jogos": {
     "Athletico-PR|São Paulo": {
@@ -346,7 +346,7 @@
       0,
       1
      ],
-     "pontos": 20
+     "pontos": 10
     },
     "Santos|Botafogo": {
      "palpite": [
@@ -369,8 +369,8 @@
   },
   {
    "nome": "Andrei",
-   "pontos": 88,
-   "exatos": 3,
+   "pontos": 78,
+   "exatos": 2,
    "enviado": "01/12 18:19",
    "jogos": {
     "Athletico-PR|São Paulo": {
@@ -427,7 +427,7 @@
       0,
       1
      ],
-     "pontos": 20
+     "pontos": 10
     },
     "Santos|Botafogo": {
      "palpite": [
@@ -449,9 +449,90 @@
    "posicao": 2
   },
   {
+   "nome": "Carlos Doria",
+   "pontos": 76,
+   "exatos": 2,
+   "enviado": "01/12 13:44",
+   "jogos": {
+    "Athletico-PR|São Paulo": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 0
+    },
+    "Bahia|Atlético-MG": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 0
+    },
+    "Bragantino|Fluminense": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": 10
+    },
+    "Cruzeiro|Internacional": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 20
+    },
+    "Flamengo|Chapecoense": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": 0
+    },
+    "Grêmio|Mirassol": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 8
+    },
+    "Palmeiras|Coritiba": {
+     "palpite": [
+      3,
+      1
+     ],
+     "pontos": 0
+    },
+    "Remo|Corinthians": {
+     "palpite": [
+      0,
+      2
+     ],
+     "pontos": 20
+    },
+    "Santos|Botafogo": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 8
+    },
+    "Vasco|Vitória": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": 10
+    }
+   },
+   "n_envios": 1,
+   "envios": [],
+   "posicao": 3
+  },
+  {
    "nome": "Jair Pontes",
-   "pontos": 80,
-   "exatos": 3,
+   "pontos": 70,
+   "exatos": 2,
    "enviado": "01/12 15:10",
    "jogos": {
     "Athletico-PR|São Paulo": {
@@ -508,7 +589,7 @@
       0,
       1
      ],
-     "pontos": 20
+     "pontos": 10
     },
     "Santos|Botafogo": {
      "palpite": [
@@ -527,7 +608,7 @@
    },
    "n_envios": 1,
    "envios": [],
-   "posicao": 3
+   "posicao": 4
   },
   {
    "nome": "Pomps",
@@ -780,93 +861,12 @@
      }
     }
    ],
-   "posicao": 5
-  },
-  {
-   "nome": "Carlos Doria",
-   "pontos": 66,
-   "exatos": 1,
-   "enviado": "01/12 13:44",
-   "jogos": {
-    "Athletico-PR|São Paulo": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 0
-    },
-    "Bahia|Atlético-MG": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 0
-    },
-    "Bragantino|Fluminense": {
-     "palpite": [
-      1,
-      0
-     ],
-     "pontos": 10
-    },
-    "Cruzeiro|Internacional": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 20
-    },
-    "Flamengo|Chapecoense": {
-     "palpite": [
-      3,
-      0
-     ],
-     "pontos": 0
-    },
-    "Grêmio|Mirassol": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 8
-    },
-    "Palmeiras|Coritiba": {
-     "palpite": [
-      3,
-      1
-     ],
-     "pontos": 0
-    },
-    "Remo|Corinthians": {
-     "palpite": [
-      0,
-      2
-     ],
-     "pontos": 10
-    },
-    "Santos|Botafogo": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 8
-    },
-    "Vasco|Vitória": {
-     "palpite": [
-      1,
-      0
-     ],
-     "pontos": 10
-    }
-   },
-   "n_envios": 1,
-   "envios": [],
    "posicao": 6
   },
   {
    "nome": "Danilo PALMEIRAS PORRAAAAA!!!",
-   "pontos": 60,
-   "exatos": 1,
+   "pontos": 50,
+   "exatos": 0,
    "enviado": "02/12 11:50",
    "jogos": {
     "Athletico-PR|São Paulo": {
@@ -923,7 +923,7 @@
       0,
       1
      ],
-     "pontos": 20
+     "pontos": 10
     },
     "Santos|Botafogo": {
      "palpite": [
@@ -943,6 +943,87 @@
    "n_envios": 1,
    "envios": [],
    "posicao": 7
+  },
+  {
+   "nome": "Carlos Vendruscolo",
+   "pontos": 48,
+   "exatos": 1,
+   "enviado": "01/12 18:26",
+   "jogos": {
+    "Athletico-PR|São Paulo": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": 0
+    },
+    "Bahia|Atlético-MG": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 0
+    },
+    "Bragantino|Fluminense": {
+     "palpite": [
+      1,
+      0
+     ],
+     "pontos": 10
+    },
+    "Cruzeiro|Internacional": {
+     "palpite": [
+      0,
+      2
+     ],
+     "pontos": 0
+    },
+    "Flamengo|Chapecoense": {
+     "palpite": [
+      3,
+      0
+     ],
+     "pontos": 0
+    },
+    "Grêmio|Mirassol": {
+     "palpite": [
+      1,
+      1
+     ],
+     "pontos": 0
+    },
+    "Palmeiras|Coritiba": {
+     "palpite": [
+      0,
+      1
+     ],
+     "pontos": 0
+    },
+    "Remo|Corinthians": {
+     "palpite": [
+      0,
+      2
+     ],
+     "pontos": 20
+    },
+    "Santos|Botafogo": {
+     "palpite": [
+      2,
+      1
+     ],
+     "pontos": 8
+    },
+    "Vasco|Vitória": {
+     "palpite": [
+      2,
+      0
+     ],
+     "pontos": 10
+    }
+   },
+   "n_envios": 1,
+   "envios": [],
+   "posicao": 8
   },
   {
    "nome": "Dalben",
@@ -1019,87 +1100,6 @@
       1
      ],
      "pontos": 8
-    }
-   },
-   "n_envios": 1,
-   "envios": [],
-   "posicao": 8
-  },
-  {
-   "nome": "Carlos Vendruscolo",
-   "pontos": 38,
-   "exatos": 0,
-   "enviado": "01/12 18:26",
-   "jogos": {
-    "Athletico-PR|São Paulo": {
-     "palpite": [
-      2,
-      0
-     ],
-     "pontos": 0
-    },
-    "Bahia|Atlético-MG": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 0
-    },
-    "Bragantino|Fluminense": {
-     "palpite": [
-      1,
-      0
-     ],
-     "pontos": 10
-    },
-    "Cruzeiro|Internacional": {
-     "palpite": [
-      0,
-      2
-     ],
-     "pontos": 0
-    },
-    "Flamengo|Chapecoense": {
-     "palpite": [
-      3,
-      0
-     ],
-     "pontos": 0
-    },
-    "Grêmio|Mirassol": {
-     "palpite": [
-      1,
-      1
-     ],
-     "pontos": 0
-    },
-    "Palmeiras|Coritiba": {
-     "palpite": [
-      0,
-      1
-     ],
-     "pontos": 0
-    },
-    "Remo|Corinthians": {
-     "palpite": [
-      0,
-      2
-     ],
-     "pontos": 10
-    },
-    "Santos|Botafogo": {
-     "palpite": [
-      2,
-      1
-     ],
-     "pontos": 8
-    },
-    "Vasco|Vitória": {
-     "palpite": [
-      2,
-      0
-     ],
-     "pontos": 10
     }
    },
    "n_envios": 1,

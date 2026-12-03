@@ -218,7 +218,7 @@ details { margin-top:8px; }
   <div class="tabela-wrap" style="margin-top:10px"><table id="bolao-ranking"></table></div>
   <div class="acoes" style="margin:10px 0 0"><a class="botao" id="bolao-whats" target="_blank" rel="noopener"
     style="background:#25D366">Compartilhar no WhatsApp</a></div>
-  <p class="tag">Atualiza a cada 5 minutos durante os jogos. Toque num nome para ver os palpites.</p>
+  <p class="tag">Atualiza a cada 2 minutos durante os jogos. Toque num nome para ver os palpites.</p>
 </div>
 </div>
 <div class="card manual" style="margin-top:14px">

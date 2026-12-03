@@ -220,6 +220,10 @@ details { margin-top:8px; }
     style="background:#25D366">Compartilhar no WhatsApp</a></div>
   <p class="tag">Atualiza a cada 2 minutos durante os jogos. Toque num nome para ver os palpites.</p>
 </div>
+<div class="card"><h3>Classificação ao vivo</h3>
+  <div class="tabela-wrap"><table id="bolao-class"></table></div>
+  <p class="tag">Com os placares parciais da rodada. Azul: G6 · vermelho: Z4.</p>
+</div>
 </div>
 <div class="card manual" style="margin-top:14px">
 <h3>Regras do bolão</h3>
@@ -698,6 +702,19 @@ function fundo(p, cor) {
       '*Ranking*', top.length ? top.join('\n') : 'Nenhum palpite ainda.', '',
       location.href.split('#')[0]].join('\n');
     document.getElementById('bolao-whats').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+    const tc = document.getElementById('bolao-class'); tc.innerHTML = '';
+    if (R.classificacao) {
+      const ch = el('tr'); ['#', 'Clube', 'Pts', 'J', 'V', 'SG'].forEach((x, i) => ch.append(el('th', {class: i === 1 ? 'time' : ''}, x)));
+      tc.append(ch);
+      const nT = R.classificacao.length;
+      for (const c of R.classificacao) {
+        const tr = el('tr');
+        const cor = c.pos <= 6 ? '--azul' : c.pos > nT - 4 ? '--vermelho' : null;
+        const tdp = el('td', {}, c.pos); if (cor) tdp.style.background = fundo(0.6, cor);
+        tr.append(tdp, el('td', {class: 'time'}, c.time), el('td', {}, c.pts), el('td', {}, c.j), el('td', {}, c.v), el('td', {}, c.sg));
+        tc.append(tr);
+      }
+    }
     const t = document.getElementById('bolao-ranking'); t.innerHTML = '';
     const cab = el('tr'); ['#', 'Participante', 'Pts', 'Exatos'].forEach((x, i) => cab.append(el('th', {class: i === 1 ? 'time' : ''}, x)));
     t.append(cab);

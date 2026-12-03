@@ -187,6 +187,23 @@ def _mesclar(jogos: dict[str, dict], extra: dict[str, dict]) -> None:
             j["status"] = e["status"]
 
 
+def _classificacao_ao_vivo(temporada: int, jogos: dict[str, dict]) -> list[dict]:
+    """Tabela com os jogos já encerrados + o placar parcial dos jogos em andamento."""
+    from . import dados
+    from .tabela import classificacao
+    base = dados.carregar()
+    t = base[base["temporada"] == temporada].copy()
+    for j in jogos.values():
+        if j.get("placar") is None:
+            continue
+        sel = (t["mandante"] == j["mandante"]) & (t["visitante"] == j["visitante"])
+        t.loc[sel, "gols_mandante"] = j["placar"][0]
+        t.loc[sel, "gols_visitante"] = j["placar"][1]
+    tab = classificacao(t)
+    return [{"pos": int(i), "time": r.time, "pts": int(r.pts), "j": int(r.j), "v": int(r.v),
+             "sg": int(r.sg), "gp": int(r.gp)} for i, r in tab.iterrows()]
+
+
 def ranking(palpites: list[dict], jogos: dict[str, dict]) -> list[dict]:
     tabela = []
     for p in palpites:
@@ -235,7 +252,9 @@ def atualizar() -> dict:
         _mesclar(jogos, placares_espn(inicio.strftime("%Y%m%d")))
     except Exception as e:  # noqa: BLE001 - ESPN fora do ar: segue com as outras fontes
         print(f"ESPN indisponível: {e}")
+    saida_class = _classificacao_ao_vivo(cfg["temporada"], jogos)
     saida = {
+        "classificacao": saida_class,
         "atualizado_em": datetime.now(UTC).isoformat(timespec="seconds"),
         "inicio": cfg["inicio"],
         "jogos": list(jogos.values()),

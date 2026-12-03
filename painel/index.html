@@ -551,7 +551,14 @@ function fundo(p, cor) {
   const nomeJogo = j => `${j.mandante} x ${j.visitante}`;
   async function carregar() {
     let R;
-    try { R = await (await fetch(B.ranking_url, {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}})).json(); }
+    try {
+      const raw = B.ranking_url.replace('https://api.github.com/repos/', 'https://raw.githubusercontent.com/')
+        .replace('/contents/', '/main/').replace('?ref=main', '');
+      let resp = await fetch(B.ranking_url, {cache: 'no-store', headers: {Accept: 'application/vnd.github.raw+json'}});
+      R = resp.ok ? await resp.json() : null;
+      if (!R || !R.atualizado_em) R = await (await fetch(raw + '?t=' + Date.now(), {cache: 'no-store'})).json();
+      if (!R || !R.atualizado_em) throw new Error('sem dados');
+    }
     catch (e) { document.getElementById('bolao-atual').textContent = '(ainda sem ranking)'; return; }
     document.getElementById('bolao-atual').textContent =
       '· ' + new Date(R.atualizado_em).toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
@@ -602,7 +609,7 @@ function fundo(p, cor) {
       t.append(tr, det);
     }
   }
-  carregar(); setInterval(carregar, 60000);
+  carregar(); setInterval(carregar, 120000);
 })();
 </script>
 </body>

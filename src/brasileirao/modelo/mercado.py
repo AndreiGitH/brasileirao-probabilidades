@@ -37,8 +37,11 @@ def potencia(odds) -> np.ndarray:
     inv = _inversas(odds)
     out = np.empty_like(inv)
     for i, linha in enumerate(inv):
-        k = brentq(lambda k, x=linha: np.sum(x ** k) - 1, 1e-3, 50)
-        out[i] = linha ** k
+        try:
+            k = brentq(lambda k, x=linha: np.sum(x ** k) - 1, 1e-3, 5000)
+            out[i] = linha ** k
+        except ValueError:  # odds extremas (ex.: ao vivo): cai no proporcional
+            out[i] = linha / linha.sum()
     return out / out.sum(1, keepdims=True)
 
 

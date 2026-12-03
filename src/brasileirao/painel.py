@@ -199,7 +199,7 @@ details { margin-top:8px; }
 <div id="bolao-sec">
 <h2>Bolão da última rodada</h2>
 <div class="cards">
-<div class="card"><h3>Seu palpite</h3>
+<div class="card" style="display:none"><h3>Seu palpite</h3>
   <div id="bolao-form">
     <label class="tag" for="bolao-nome">Seu nome</label>
     <input id="bolao-nome" maxlength="40" style="width:100%; margin:4px 0 8px; padding:8px; font:inherit;

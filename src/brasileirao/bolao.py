@@ -126,6 +126,8 @@ def placares(conteudo_api: bytes | None, rodada: int) -> dict[str, dict]:
             api = j.get("placar")
             # O manual adianta gols que a API ainda não mostrou; quando a API
             # alcançar (ou passar), ela volta a valer.
+            if str(r.status) == "fim":
+                j["manual_final"] = True  # placar final confirmado à mão: nenhuma fonte muda
             if api is None or sum(manual) > sum(api) or str(r.status) == "fim":
                 j["placar"] = manual
                 if str(r.status) == "fim" or j.get("status") != "fim":
@@ -178,7 +180,7 @@ def _mesclar(jogos: dict[str, dict], extra: dict[str, dict]) -> None:
     """Fica com o placar mais adiantado entre as fontes; 'fim' de qualquer uma vale."""
     for k, e in extra.items():
         j = jogos.get(k)
-        if j is None or e.get("placar") is None:
+        if j is None or e.get("placar") is None or j.get("manual_final"):
             continue
         if j.get("placar") is None or sum(e["placar"]) > sum(j["placar"]) or (
                 e["status"] == "fim" and sum(e["placar"]) >= sum(j["placar"])):

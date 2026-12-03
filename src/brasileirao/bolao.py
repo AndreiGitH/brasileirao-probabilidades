@@ -120,9 +120,16 @@ def placares(conteudo_api: bytes | None, rodada: int) -> dict[str, dict]:
     if MANUAL.exists():
         for r in pd.read_csv(MANUAL).itertuples(index=False):
             m, v = padronizar(r.mandante), padronizar(r.visitante)
-            j = jogos.setdefault(chave(m, v), {"mandante": m, "visitante": v, "inicio": None})
-            j["placar"] = [int(r.gols_mandante), int(r.gols_visitante)]
-            j["status"] = str(r.status) if "status" in r._fields else "fim"
+            j = jogos.setdefault(chave(m, v), {"mandante": m, "visitante": v, "inicio": None,
+                                                 "placar": None, "status": "a_jogar"})
+            manual = [int(r.gols_mandante), int(r.gols_visitante)]
+            api = j.get("placar")
+            # O manual adianta gols que a API ainda não mostrou; quando a API
+            # alcançar (ou passar), ela volta a valer.
+            if api is None or sum(manual) > sum(api) or str(r.status) == "fim":
+                j["placar"] = manual
+                if str(r.status) == "fim" or j.get("status") != "fim":
+                    j["status"] = str(r.status) if "status" in r._fields else "fim"
     return jogos
 
 

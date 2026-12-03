@@ -1,5 +1,187 @@
 {
- "atualizado_em": "2026-12-03T01:33:32+00:00",
+ "classificacao": [
+  {
+   "pos": 1,
+   "time": "Flamengo",
+   "pts": 82,
+   "j": 38,
+   "v": 24,
+   "sg": 43,
+   "gp": 76
+  },
+  {
+   "pos": 2,
+   "time": "Palmeiras",
+   "pts": 75,
+   "j": 38,
+   "v": 21,
+   "sg": 35,
+   "gp": 64
+  },
+  {
+   "pos": 3,
+   "time": "Cruzeiro",
+   "pts": 69,
+   "j": 38,
+   "v": 21,
+   "sg": 9,
+   "gp": 60
+  },
+  {
+   "pos": 4,
+   "time": "Fluminense",
+   "pts": 64,
+   "j": 38,
+   "v": 18,
+   "sg": 14,
+   "gp": 57
+  },
+  {
+   "pos": 5,
+   "time": "Athletico-PR",
+   "pts": 58,
+   "j": 38,
+   "v": 16,
+   "sg": 6,
+   "gp": 57
+  },
+  {
+   "pos": 6,
+   "time": "Bahia",
+   "pts": 58,
+   "j": 38,
+   "v": 15,
+   "sg": 5,
+   "gp": 53
+  },
+  {
+   "pos": 7,
+   "time": "Santos",
+   "pts": 56,
+   "j": 38,
+   "v": 15,
+   "sg": 4,
+   "gp": 57
+  },
+  {
+   "pos": 8,
+   "time": "Vasco",
+   "pts": 53,
+   "j": 38,
+   "v": 15,
+   "sg": -1,
+   "gp": 51
+  },
+  {
+   "pos": 9,
+   "time": "Atlético-MG",
+   "pts": 53,
+   "j": 38,
+   "v": 14,
+   "sg": 2,
+   "gp": 46
+  },
+  {
+   "pos": 10,
+   "time": "Bragantino",
+   "pts": 51,
+   "j": 38,
+   "v": 14,
+   "sg": 4,
+   "gp": 46
+  },
+  {
+   "pos": 11,
+   "time": "São Paulo",
+   "pts": 49,
+   "j": 38,
+   "v": 13,
+   "sg": 1,
+   "gp": 44
+  },
+  {
+   "pos": 12,
+   "time": "Coritiba",
+   "pts": 47,
+   "j": 38,
+   "v": 12,
+   "sg": -11,
+   "gp": 43
+  },
+  {
+   "pos": 13,
+   "time": "Corinthians",
+   "pts": 45,
+   "j": 38,
+   "v": 11,
+   "sg": 0,
+   "gp": 44
+  },
+  {
+   "pos": 14,
+   "time": "Mirassol",
+   "pts": 45,
+   "j": 38,
+   "v": 11,
+   "sg": -7,
+   "gp": 42
+  },
+  {
+   "pos": 15,
+   "time": "Vitória",
+   "pts": 44,
+   "j": 38,
+   "v": 12,
+   "sg": -15,
+   "gp": 44
+  },
+  {
+   "pos": 16,
+   "time": "Internacional",
+   "pts": 44,
+   "j": 38,
+   "v": 11,
+   "sg": -6,
+   "gp": 43
+  },
+  {
+   "pos": 17,
+   "time": "Botafogo",
+   "pts": 43,
+   "j": 38,
+   "v": 11,
+   "sg": -15,
+   "gp": 48
+  },
+  {
+   "pos": 18,
+   "time": "Grêmio",
+   "pts": 42,
+   "j": 38,
+   "v": 10,
+   "sg": -9,
+   "gp": 41
+  },
+  {
+   "pos": 19,
+   "time": "Remo",
+   "pts": 33,
+   "j": 38,
+   "v": 7,
+   "sg": -22,
+   "gp": 42
+  },
+  {
+   "pos": 20,
+   "time": "Chapecoense",
+   "pts": 25,
+   "j": 38,
+   "v": 5,
+   "sg": -37,
+   "gp": 37
+  }
+ ],
+ "atualizado_em": "2026-12-03T01:34:13+00:00",
  "inicio": "2026-12-02T21:30:00",
  "jogos": [
   {

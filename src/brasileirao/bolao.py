@@ -133,6 +133,60 @@ def placares(conteudo_api: bytes | None, rodada: int) -> dict[str, dict]:
     return jogos
 
 
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/soccer/bra.1/scoreboard?dates={data}"
+
+
+def placares_espn(data_yyyymmdd: str) -> dict[str, dict]:
+    """Placar ao vivo do placar público da ESPN (atualiza durante o jogo)."""
+    r = requests.get(ESPN.format(data=data_yyyymmdd), timeout=30,
+                     headers={"User-Agent": USER_AGENT})
+    r.raise_for_status()
+    out: dict[str, dict] = {}
+    for ev in r.json().get("events", []):
+        for comp in ev.get("competitions", []):
+            lados = {c.get("homeAway"): c for c in comp.get("competitors", [])}
+            if "home" not in lados or "away" not in lados:
+                continue
+            nomes = []
+            for lado in ("home", "away"):
+                tm = lados[lado].get("team", {})
+                nome = None
+                for campo in ("shortDisplayName", "displayName", "name", "location"):
+                    try:
+                        nome = padronizar(tm.get(campo) or "")
+                        break
+                    except TimeDesconhecido:
+                        continue
+                nomes.append(nome)
+            if None in nomes:
+                print("ESPN: clube não reconhecido:", [lados[x].get("team", {}).get("displayName")
+                                                      for x in ("home", "away")])
+                continue
+            estado = (comp.get("status") or ev.get("status") or {}).get("type", {}).get("state")
+            try:
+                placar = [int(lados["home"].get("score")), int(lados["away"].get("score"))]
+            except (TypeError, ValueError):
+                placar = None
+            out[chave(*nomes)] = {
+                "placar": placar if estado in ("in", "post") else None,
+                "status": "fim" if estado == "post" else "ao_vivo" if estado == "in" else "a_jogar",
+            }
+    return out
+
+
+def _mesclar(jogos: dict[str, dict], extra: dict[str, dict]) -> None:
+    """Fica com o placar mais adiantado entre as fontes; 'fim' de qualquer uma vale."""
+    for k, e in extra.items():
+        j = jogos.get(k)
+        if j is None or e.get("placar") is None:
+            continue
+        if j.get("placar") is None or sum(e["placar"]) > sum(j["placar"]) or (
+                e["status"] == "fim" and sum(e["placar"]) >= sum(j["placar"])):
+            j["placar"] = e["placar"]
+        if e["status"] == "fim" or j.get("status") == "a_jogar":
+            j["status"] = e["status"]
+
+
 def ranking(palpites: list[dict], jogos: dict[str, dict]) -> list[dict]:
     tabela = []
     for p in palpites:
@@ -177,6 +231,10 @@ def atualizar() -> dict:
         print(f"Placares da API indisponíveis: {e}")
         conteudo = None
     jogos = placares(conteudo, cfg["rodada"])
+    try:
+        _mesclar(jogos, placares_espn(inicio.strftime("%Y%m%d")))
+    except Exception as e:  # noqa: BLE001 - ESPN fora do ar: segue com as outras fontes
+        print(f"ESPN indisponível: {e}")
     saida = {
         "atualizado_em": datetime.now(UTC).isoformat(timespec="seconds"),
         "inicio": cfg["inicio"],
